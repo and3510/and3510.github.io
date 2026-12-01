@@ -33,6 +33,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // ---- Botão de copiar e-mail ----------------------------------------
+  document.querySelectorAll(".copy-email").forEach((btn) => {
+    const label = btn.querySelector("span");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.email);
+        label.textContent = "E-mail copiado!";
+        btn.classList.add("copied");
+      } catch {
+        window.location.href = `mailto:${btn.dataset.email}`;
+        return;
+      }
+      setTimeout(() => {
+        label.textContent = "Copiar e-mail";
+        btn.classList.remove("copied");
+      }, 2000);
+    });
+  });
+
   // ---- Link ativo no menu conforme a seção visível ---------------------
   const links = document.querySelectorAll(".nav-list a");
   const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
