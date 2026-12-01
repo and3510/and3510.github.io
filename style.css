@@ -128,12 +128,11 @@ body {
 /* entrada escalonada */
 .fade-in-item {
   opacity: 0;
-  transform: translateY(18px) scale(0.98);
-  filter: blur(6px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1), filter 0.7s ease;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.fade-in-item.show { opacity: 1; transform: none; filter: none; }
+.fade-in-item.show { opacity: 1; transform: none; }
 
 .eyebrow {
   display: inline-flex;
@@ -156,15 +155,12 @@ body {
 }
 
 h1 {
-  font-size: clamp(2.1rem, 7vw, 2.75rem);
+  font-size: clamp(1.9rem, 6.5vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.1;
   margin-bottom: 10px;
-  background: linear-gradient(180deg, #ffffff 0%, #cfe0ff 60%, #8fb4ef 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f3f6fb;
 }
 
 .description {
@@ -272,7 +268,7 @@ h1 {
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.5),
     inset 0 -1px 1px rgba(255, 255, 255, 0.15),
-    0 18px 44px -16px rgba(10, 132, 255, 0.55);
+    0 8px 22px -12px rgba(10, 132, 255, 0.5);
 }
 
 /* Botão Blog: comandos passando ao fundo, como no topo do blog */
