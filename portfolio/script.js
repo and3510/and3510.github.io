@@ -1,63 +1,47 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // ---- Efeito de digitação no hero -------------------------------------
-  const target = document.getElementById("typed-name");
-  const cursorHolder = document.createElement("span");
-  cursorHolder.id = "typed-cursor";
+  // ---- Cartões da stack também entram com animação ---------------------
+  document.querySelectorAll(".topicos .card").forEach((card) => {
+    card.classList.add("glass", "reveal");
+  });
 
-  if (target) {
-    const fullText = "Anderson do Vale";
-    let i = 0;
+  // ---- Entrada suave dos elementos ao aparecerem na tela ---------------
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-    const type = () => {
-      if (i <= fullText.length) {
-        target.textContent = fullText.slice(0, i);
-        target.appendChild(cursorHolder);
-        i++;
-        setTimeout(type, 65);
-      }
-    };
-    type();
+    reveals.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 3) * 70}ms`;
+      io.observe(el);
+    });
+  } else {
+    reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // ---- Modal de projetos (só roda se a seção existir no HTML) ----------
-  const modal = document.getElementById("modal");
-  if (!modal) return; // seção de projetos está desativada, nada a fazer
-
-  const projects = document.querySelectorAll(".project-item");
-  const modalTitle = document.getElementById("modal-title");
-  const modalDescription = document.getElementById("modal-description");
-  const modalLink = document.getElementById("modal-link");
-  const closeModal = document.getElementById("close-modal");
-  const modalVideo = document.getElementById("modal-video");
-  const modalSource = modalVideo ? modalVideo.querySelector("source") : null;
-
-  projects.forEach((project) => {
-    project.addEventListener("click", () => {
-      const info = project.dataset.info.split("|");
-
-      modalTitle.textContent = info[0];
-      modalDescription.textContent = info[1];
-      modalLink.href = info[2];
-      modalLink.textContent = "Acesse o projeto no GitHub";
-
-      if (modalSource && info[3]) {
-        modalSource.src = info[3];
-        modalVideo.load();
-      }
-
-      modal.style.display = "flex";
-      document.body.style.overflow = "hidden";
+  // ---- Reflexo de luz nas superfícies de vidro seguindo o mouse --------
+  document.querySelectorAll(".glass").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--x", `${e.clientX - r.left}px`);
+      el.style.setProperty("--y", `${e.clientY - r.top}px`);
     });
   });
 
-  if (closeModal) closeModal.addEventListener("click", closePopup);
-  window.addEventListener("click", (event) => {
-    if (event.target === modal) closePopup();
-  });
-
-  function closePopup() {
-    modal.style.display = "none";
-    document.body.style.overflow = "auto";
-    if (modalVideo) modalVideo.pause();
-  }
+  // ---- Link ativo no menu conforme a seção visível ---------------------
+  const links = document.querySelectorAll(".nav-list a");
+  const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
+  const markActive = () => {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let current = 0;
+    sections.forEach((s, i) => { if (s && s.offsetTop <= y) current = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === current));
+  };
+  window.addEventListener("scroll", markActive, { passive: true });
+  markActive();
 });

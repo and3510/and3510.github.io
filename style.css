@@ -1,245 +1,282 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* =========================================================================
+   TOKENS — liquid glass azul 
+   ========================================================================= */
+:root {
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --blue: #0a84ff;
+  --navy: #05080f;
+  --sans: "Geist", "Inter", -apple-system, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
 }
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
 body {
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: var(--sans);
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center; /* Centralizado por padrão (celular) */
-  background: radial-gradient(circle, #43cea2 0%, #185a9d 100%);
-  background-size: 200% 200%;
-  animation: gradientRadial 6s linear infinite;
-  padding: 20px;
+  align-items: center;
+  padding: 24px 20px;
+  background: var(--navy);
+  color: var(--text);
   position: relative;
   overflow-x: hidden;
-  --mx: 50%;
-  --my: 50%;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Brilho suave que segue o mouse, por cima do gradiente animado */
-body::after {
-  content: "";
+/* =========================================================================
+   FUNDO — escuro, grade de pontos e luz azul (estático)
+   ========================================================================= */
+.bg {
   position: fixed;
   inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 35%);
-  transition: background-position 0.05s ease-out;
   z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(1000px 560px at 50% -12%, rgba(10, 132, 255, 0.30), transparent 70%),
+    radial-gradient(700px 520px at 105% 85%, rgba(10, 132, 255, 0.12), transparent 70%),
+    radial-gradient(600px 480px at -5% 60%, rgba(56, 120, 255, 0.08), transparent 70%),
+    #05080f;
+}
+
+.bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 0%, transparent 75%);
+}
+
+.bg span { display: none; }
+
+/* =========================================================================
+   VIDRO LÍQUIDO — receita reutilizável
+   ========================================================================= */
+.avatar-wrap,
+.eyebrow,
+.social-icons a,
+.glass-btn {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 22px rgba(255, 255, 255, 0.06),
+    0 18px 44px -18px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+/* borda especular: brilho forte no canto de cima e de baixo, como no iOS */
+.avatar-wrap::before,
+.social-icons a::before,
+.glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.3px;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.06) 30%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(120, 180, 255, 0.45) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .container {
   position: relative;
   z-index: 1;
-}
-
-/* Regra específica para telas maiores (computador/tablet) */
-@media (min-width: 768px) {
-  body {
-    align-items: flex-start; /* Tira do meio exato da tela */
-    padding-top: 5vh; /* Distância do topo */
-  }
-}
-
-@keyframes gradientRadial {
-  0% { background-position: 50% 50%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 50% 50%; }
-}
-
-.container {
   width: 100%;
-  max-width: 580px;
+  max-width: 520px;
   text-align: center;
 }
 
-.avatar {
-  width: 160px;
-  height: 160px;
+@media (min-width: 768px) {
+  body { align-items: flex-start; padding-top: 8vh; }
+}
+
+/* =========================================================================
+   AVATAR
+   ========================================================================= */
+.avatar-wrap {
+  display: inline-block;
+  padding: 7px;
   border-radius: 50%;
   margin-bottom: 24px;
+}
+
+.avatar {
+  display: block;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
   object-fit: cover;
-  border: 5px solid #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  transform-style: preserve-3d;
-  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  transition: transform 0.15s ease-out;
   will-change: transform;
 }
 
-.avatar:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25), 0 0 24px rgba(255, 255, 255, 0.3);
-}
-
-/* Entrada suave e escalonada dos elementos ao carregar */
+/* entrada escalonada */
 .fade-in-item {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(18px) scale(0.98);
+  filter: blur(6px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1), filter 0.7s ease;
 }
 
-.fade-in-item.show {
-  opacity: 1;
-  transform: translateY(0);
+.fade-in-item.show { opacity: 1; transform: none; filter: none; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.eyebrow .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3d9bff;
+  box-shadow: 0 0 10px #3d9bff;
 }
 
 h1 {
-  font-size: 2.5rem;
-  margin-bottom: 12px;
-  color: #fff;
+  font-size: clamp(2.1rem, 7vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #cfe0ff 60%, #8fb4ef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .description {
-  color: #f0f0f0;
-  margin-bottom: 36px;
-  font-size: 1.3rem;
-  line-height: 1.4;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  margin-bottom: 28px;
 }
 
+/* =========================================================================
+   ÍCONES SOCIAIS
+   ========================================================================= */
 .social-icons {
   display: flex;
   justify-content: center;
-  gap: 28px;
-  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
 }
 
 .social-icons a {
-  width: 48px;
-  height: 48px;
-  display: inline-block;
-  position: relative;
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: transform 0.3s cubic-bezier(.3,1.6,.5,1), background 0.25s ease;
 }
 
-.social-icons a svg {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.2s ease, fill 0.2s ease;
+.social-icons a svg { width: 22px; height: 22px; position: relative; z-index: 1; }
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
 }
 
-.social-icons a:hover svg {
-  transform: scale(1.2);
-  fill: #43cea2;
-}
+.social-icons a:active { transform: scale(0.94); }
 
-/* Ripple ao clicar nos ícones */
 .ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.45);
   transform: scale(0);
   animation: ripple-anim 0.6s ease-out;
   pointer-events: none;
 }
 
-@keyframes ripple-anim {
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
+@keyframes ripple-anim { to { transform: scale(3); opacity: 0; } }
 
+/* =========================================================================
+   BOTÕES
+   ========================================================================= */
 .links {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
   width: 100%;
 }
 
-.rounded-btn {
-  display: block;
-  background: transparent;
-  color: #fff;
-  border: 3px solid #fff;
-  border-radius: 40px;
-  padding: 20px 16px;
-  font-size: 1.35rem;
-  text-decoration: none;
-  text-align: center;
-  font-weight: bold;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-}
-
-.rounded-btn:hover {
-  background: #fff;
-  color: #185a9d;
-  transform: translateY(-2px);
-}
-
-/* Customização do botão de Portfólio estilo Terminal Linux */
-.btn-portfolio {
-  font-family: 'Courier New', Courier, monospace; /* Fonte monoespaçada de terminal */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.btn-portfolio .btn-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-
-.btn-portfolio:hover {
-  background: #0a0e0d;
-  color: #39d353;
-  border-color: #39d353;
-  box-shadow: 0 0 18px rgba(57, 211, 83, 0.35);
-  font-size: 1.15rem; /* Ajuste suave para caber o comando no hover */
-}
-
-/* Em telas estreitas, o texto do terminal fica ainda menor pra caber no botão */
-@media (max-width: 400px) {
-  .btn-portfolio:hover {
-    font-size: 0.85rem;
-  }
-}
-
-/* Botão Blog: no hover, assume o visual do DevOpsOne (papel + azul tinta),
-   seguindo o tema claro/escuro do sistema como o blog faz. */
-.btn-blog {
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-  letter-spacing: 0.3px;
-  --blog-paper: #fbf8f2;
-  --blog-ink: #1c1917;
-  --blog-accent: #1d4e89;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn-blog {
-    --blog-paper: #181613;
-    --blog-ink: #ede6da;
-    --blog-accent: #7fa9e0;
-  }
-}
-
-.btn-blog:hover {
-  background: var(--blog-paper);
-  color: var(--blog-ink);
-  border-color: var(--blog-accent);
-  box-shadow: 0 0 22px rgba(0, 0, 0, 0.25);
-}
-
-.btn-blog .typing-cursor {
-  color: var(--blog-accent);
-}
-
-/* Comandos passando ao fundo do botão Blog, como no topo do blog */
-.btn-blog {
-  position: relative;
-  overflow: hidden;
+.glass-btn {
+  --x: 50%;
+  --y: 50%;
   isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  font-family: var(--sans);
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.3s cubic-bezier(.3,1.5,.5,1), background 0.25s ease;
 }
 
-.btn-blog .btn-text,
-.btn-blog .typing-cursor {
-  position: relative;
-  z-index: 1;
+/* reflexo que segue o mouse */
+.glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(240px circle at var(--x) var(--y), rgba(255, 255, 255, 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
+
+.glass-btn:hover { transform: translateY(-2px); }
+.glass-btn:hover::after { opacity: 1; }
+.glass-btn:active { transform: scale(0.98); }
+
+.glass-btn .arrow { width: 18px; height: 18px; transition: transform 0.25s ease; }
+.glass-btn:hover .arrow { transform: translateX(3px); }
+
+/* botão principal: vidro azul */
+.btn-portfolio {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.85), rgba(10, 96, 230, 0.55));
+  border-color: rgba(120, 180, 255, 0.45);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.15),
+    0 18px 44px -16px rgba(10, 132, 255, 0.55);
+}
+
+/* Botão Blog: comandos passando ao fundo, como no topo do blog */
+.btn-blog .btn-text, .btn-blog .arrow { position: relative; z-index: 1; }
 
 .btn-blog .cmd-bands {
   position: absolute;
@@ -250,28 +287,19 @@ h1 {
   justify-content: center;
   gap: 2px;
   pointer-events: none;
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: var(--mono);
   font-size: 0.62rem;
   font-weight: 400;
-  letter-spacing: 0;
   color: #fff;
   opacity: 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition: opacity 0.3s ease;
 }
 
-.btn-blog:hover .cmd-bands {
-  color: var(--blog-ink);
-  opacity: 0.16;
-}
+.btn-blog:hover .cmd-bands { opacity: 0.22; }
 
-.btn-blog .cmd-band {
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-align: left;
-}
+.btn-blog .cmd-band { display: block; overflow: hidden; white-space: nowrap; text-align: left; }
 
 .btn-blog .cmd-track {
   display: inline-flex;
@@ -279,56 +307,18 @@ h1 {
   animation: cmd-slide 120s linear infinite;
 }
 
-.btn-blog .cmd-band.reverse .cmd-track {
-  animation-direction: reverse;
-  animation-duration: 150s;
-}
+.btn-blog .cmd-band.reverse .cmd-track { animation-direction: reverse; animation-duration: 150s; }
+.btn-blog .cmd-track span { padding-right: 2rem; }
 
-.btn-blog .cmd-track span {
-  padding-right: 2rem;
-}
+@keyframes cmd-slide { to { transform: translateX(-50%); } }
 
-@keyframes cmd-slide {
-  to { transform: translateX(-50%); }
+.footer-note {
+  margin-top: 32px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-blog .cmd-track { animation: none; }
-}
-
-/* Cursor piscando estilo prompt */
-.typing-cursor {
-  display: inline-block;
-  opacity: 1;
-  animation: blink 0.7s infinite;
-  color: #39d353;
-  margin-left: 2px;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Glitch rápido ao clicar no botão do Portfólio */
-.btn-portfolio.glitch {
-  animation: glitch-click 0.25s ease;
-}
-
-@keyframes glitch-click {
-  0% { transform: translate(0); text-shadow: none; }
-  20% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff004c, -2px 0 #39d353; }
-  40% { transform: translate(2px, -1px); text-shadow: -2px 0 #ff004c, 2px 0 #39d353; }
-  60% { transform: translate(-1px, 0); text-shadow: 1px 0 #ff004c, -1px 0 #39d353; }
-  80% { transform: translate(1px, 0); text-shadow: none; }
-  100% { transform: translate(0); text-shadow: none; }
-}
-
-/* Cursor de digitação piscando na descrição, ao carregar a página */
-.description .typing-cursor {
-  display: inline-block;
-  opacity: 1;
-  animation: blink 0.7s infinite;
-  color: #fff;
-  margin-left: 2px;
+  .bg span, .btn-blog .cmd-track { animation: none; }
+  .fade-in-item { transition: none; filter: none; }
 }
