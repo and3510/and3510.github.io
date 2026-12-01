@@ -281,23 +281,40 @@ main, .footer { position: relative; z-index: 1; }
   text-align: center;
 }
 
+/* piso em grade com perspectiva, sumindo no horizonte */
 .horizon {
   position: absolute;
-  left: 50%;
-  top: max(74vh, 640px);
-  width: 150vmax;
-  height: 150vmax;
-  transform: translateX(-50%);
+  left: -50%;
+  right: -50%;
+  top: max(74vh, 670px);
+  bottom: -20%;
   pointer-events: none;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(10, 132, 255, 0.30), transparent 30%),
-    radial-gradient(circle at 50% 10%, #0c1424 0%, #070b14 40%, var(--navy) 70%);
-  box-shadow:
-    inset 0 2px 0 rgba(140, 195, 255, 0.55),
-    inset 0 30px 80px -20px rgba(10, 132, 255, 0.35),
-    0 -30px 120px -20px rgba(10, 132, 255, 0.35);
+  background-image:
+    linear-gradient(rgba(80, 160, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 160, 255, 0.28) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: center top;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 55%, transparent 100%);
+  animation: grid-move 6s linear infinite;
 }
+
+/* linha de luz azul onde o piso encontra o horizonte */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: max(74vh, 670px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(110, 180, 255, 0.8), transparent);
+  box-shadow: 0 0 40px 12px rgba(10, 132, 255, 0.25);
+  pointer-events: none;
+}
+
+@keyframes grid-move { to { background-position: center 64px; } }
 
 .hero::after {
   content: "";
@@ -578,7 +595,7 @@ button.btn { cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
-  .dot.live, .bg span { animation: none; }
+  .dot.live, .bg span, .horizon { animation: none; }
 }
 
 /* =========================================================================
@@ -601,7 +618,7 @@ button.btn { cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; 
   .btn-sm { padding: 8px 11px; }
   .contact { padding: 40px 22px; }
   .hero { padding-top: 20vh; }
-  .horizon { top: max(80vh, 600px); }
+  .horizon, .hero::before { top: max(82vh, 690px); }
   .card { padding: 22px; }
   .topicos { grid-template-columns: 1fr; }
   .footer { flex-direction: column; }
