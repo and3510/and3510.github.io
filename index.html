@@ -4,23 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu LinkTree</title>
+  <title>Anderson do Vale · Links</title>
   
   <!-- Linha adicionada para o Favicon -->
   <link rel="icon" type="image/png" href="images/devops.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <div class="bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
   <div class="container">
-    <img src="images/person.jpeg" alt="avatar" class="avatar fade-in-item">
+    <div class="avatar-wrap fade-in-item">
+      <img src="images/person.jpeg" alt="Foto de Anderson do Vale" class="avatar">
+    </div>
+    <div class="fade-in-item"><span class="eyebrow"><span class="dot"></span>DevOps Engineer</span></div>
     <h1 class="fade-in-item">@and.dovale</h1>
-    <p class="description fade-in-item"><span class="desc-text"></span><span class="typing-cursor"></span></p>
+    <p class="description fade-in-item">Dedicado a soluções práticas e escaláveis.</p>
     <div class="social-icons fade-in-item">
       <a href="https://github.com/and3510" target="_blank" title="GitHub">
         <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="35" height="35" viewBox="0 0 64 64"
@@ -92,50 +96,18 @@
     </div>
 
     <div class="links">
-      <a href="portfolio/index.html" class="rounded-btn btn-portfolio" data-default-text="Portfólio" data-hover-text="anderson@devops:~$ cd portfolio" data-cursor-char="_">
-        <span class="btn-text">Portfólio</span><span class="typing-cursor"></span>
+      <a href="portfolio/index.html" class="glass-btn btn-portfolio">
+        <span class="btn-text">Portfólio</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="https://devopsone-org.github.io/" class="rounded-btn btn-blog" data-default-text="Blog DevOpsOne" data-hover-text="Ir ao Blog DevOpsOne" data-cursor-char="|">
-        <span class="btn-text">Blog DevOpsOne</span><span class="typing-cursor"></span>
+      <a href="https://devopsone-org.github.io/" class="glass-btn btn-blog">
+        <span class="btn-text">Blog DevOpsOne</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <!-- Adicione outros botões aqui se quiser -->
     </div>
+    <p class="footer-note fade-in-item">© Anderson do Vale</p>
   </div>
 
   <script>
-    // ===== Botões com efeito de digitação no hover =====
-    document.querySelectorAll('[data-hover-text]').forEach((btn) => {
-      const textSpan = btn.querySelector('.btn-text');
-      const cursor = btn.querySelector('.typing-cursor');
-
-      const defaultText = btn.dataset.defaultText;
-      const hoverText = btn.dataset.hoverText;
-      const cursorChar = btn.dataset.cursorChar || '_';
-      let typingInterval = null;
-
-      btn.addEventListener('mouseenter', () => {
-        clearInterval(typingInterval);
-        textSpan.textContent = "";
-        cursor.textContent = cursorChar;
-        let charIndex = 0;
-
-        typingInterval = setInterval(() => {
-          if (charIndex < hoverText.length) {
-            textSpan.textContent += hoverText.charAt(charIndex);
-            charIndex++;
-          } else {
-            clearInterval(typingInterval);
-          }
-        }, 35); // Velocidade de digitação por caractere (ms)
-      });
-
-      btn.addEventListener('mouseleave', () => {
-        clearInterval(typingInterval);
-        cursor.textContent = "";
-        textSpan.textContent = defaultText;
-      });
-    });
-
     // ===== Botão Blog: comandos passando ao fundo (mesma lista do topo do blog) =====
     // Mantenha em sincronia com `commands` em src/components/SiteHeader.astro (repo devopsone-org.github.io).
     const blogCommands = [
@@ -171,58 +143,30 @@
       btn.prepend(bands);
     });
 
-    // ===== Botão Portfólio: efeito "glitch" rápido ao clicar =====
-    document.querySelectorAll('.btn-portfolio').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.classList.add('glitch');
-        setTimeout(() => btn.classList.remove('glitch'), 250);
-      });
-    });
-
-    // ===== Descrição: efeito de digitação ao carregar a página =====
-    const descText = document.querySelector('.desc-text');
-    const descCursor = document.querySelector('.description .typing-cursor');
-    const description = "DevOps Engineer dedicado a soluções práticas e escaláveis.";
-
-    function typeDescription() {
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i < description.length) {
-          descText.textContent += description.charAt(i);
-          i++;
-        } else {
-          clearInterval(interval);
-        }
-      }, 28);
-    }
-
     // ===== Entrada escalonada dos elementos ao carregar =====
     window.addEventListener('load', () => {
-      const items = document.querySelectorAll('.fade-in-item');
-      items.forEach((el, index) => {
-        setTimeout(() => el.classList.add('show'), index * 180);
+      document.querySelectorAll('.fade-in-item').forEach((el, index) => {
+        setTimeout(() => el.classList.add('show'), index * 120);
       });
-
-      // Dispara a digitação da descrição depois que ela aparece
-      const descIndex = Array.from(items).indexOf(document.querySelector('.description'));
-      setTimeout(typeDescription, descIndex * 180 + 300);
     });
 
     // ===== Avatar: tilt 3D seguindo o mouse =====
     const avatar = document.querySelector('.avatar');
     avatar.addEventListener('mousemove', (e) => {
       const rect = avatar.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -12;
-      const rotateY = ((x - centerX) / centerX) * 12;
-      avatar.style.transform = `perspective(400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+      const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -20;
+      const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+      avatar.style.transform = `perspective(400px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.04)`;
     });
+    avatar.addEventListener('mouseleave', () => { avatar.style.transform = ''; });
 
-    avatar.addEventListener('mouseleave', () => {
-      avatar.style.transform = 'perspective(400px) rotateX(0) rotateY(0) scale(1)';
+    // ===== Botões de vidro: reflexo seguindo o mouse =====
+    document.querySelectorAll('.glass-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty('--x', `${e.clientX - r.left}px`);
+        btn.style.setProperty('--y', `${e.clientY - r.top}px`);
+      });
     });
 
     // ===== Ícones sociais: ripple ao clicar =====
