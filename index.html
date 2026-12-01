@@ -24,9 +24,8 @@
     <div class="avatar-wrap fade-in-item">
       <img src="images/person.jpeg" alt="Foto de Anderson do Vale" class="avatar">
     </div>
-    <div class="fade-in-item"><span class="eyebrow"><span class="dot"></span>DevOps Engineer</span></div>
-    <h1 class="fade-in-item">@and.dovale</h1>
-    <p class="description fade-in-item">Dedicado a soluções práticas e escaláveis.</p>
+    <h1 class="fade-in-item">Anderson do Vale</h1>
+    <p class="description fade-in-item">@and.dovale · DevOps e infraestrutura em nuvem</p>
     <div class="social-icons fade-in-item">
       <a href="https://github.com/and3510" target="_blank" title="GitHub">
         <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="35" height="35" viewBox="0 0 64 64"
@@ -106,7 +105,6 @@
       </a>
       <!-- Adicione outros botões aqui se quiser -->
     </div>
-    <p class="footer-note fade-in-item">© Anderson do Vale</p>
   </div>
 
   <script>
@@ -148,7 +146,7 @@
     // ===== Entrada escalonada dos elementos ao carregar =====
     window.addEventListener('load', () => {
       document.querySelectorAll('.fade-in-item').forEach((el, index) => {
-        setTimeout(() => el.classList.add('show'), index * 120);
+        setTimeout(() => el.classList.add('show'), index * 80);
       });
     });
 
